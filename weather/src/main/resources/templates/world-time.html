@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>🕐 Время в городах</title>
+    <meta http-equiv="refresh" content="60">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #4CAF50; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #ddd; }
+        .time { font-size: 1.2em; font-weight: bold; color: #2196F3; }
+        a { color: #2196F3; text-decoration: none; margin-right: 15px; }
+    </style>
+</head>
+<body>
+<h1>🕐 Время в городах</h1>
+
+<p>
+    <a th:href="@{/time}">🔄 Обновить</a>
+    <a th:href="@{/}">🏠 На главную</a>
+</p>
+
+<p><small>Обновлено: <span th:text="${#temporals.format(lastUpdate, 'HH:mm:ss')}"></span></small></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>🌍 Город</th>
+        <th>⏰ Время</th>
+        <th>📅 Дата</th>
+        <th>🗓️ День</th>
+        <th>🌐 Часовой пояс</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="city : ${timeList}">
+        <td><strong th:text="${city.cityName}">Москва</strong></td>
+        <td class="time" th:text="${city.currentTime}">16:57:26</td>
+        <td th:text="${city.currentDate}">21.03.2026</td>
+        <td th:text="${city.dayOfWeek}">Суббота</td>
+        <td th:text="${city.timeZone}">Europe/Moscow</td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(timeList)}">
+        <td colspan="5" style="text-align:center;padding:20px;color:#f44336;">
+            ⚠️ Не удалось загрузить время
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<footer style="margin-top:20px;color:#666;font-size:0.9em;">
+    Данные: <a href="https://www.timeapi.io/" target="_blank">TimeAPI.io</a>
+</footer>
+</body>
+</html>

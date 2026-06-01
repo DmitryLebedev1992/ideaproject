@@ -1,0 +1,89 @@
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #00ffff;
+}
+
+/* Стили для header */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1c7bff;
+    color: white;
+    padding: 0.5rem 1rem;
+    min-height: 60px; /* фиксированная высота для стабильности */
+}
+
+.header-left,
+.header-right {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-center {
+    text-align: center;
+    flex: 0 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-center p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Стили для кнопок и ссылок */
+.header-right {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/*а и форм это применяем для всех ссылок и форм в данных сегментах*/
+.header-right a,
+.header-right form {
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+/*это конопка в сегменте*/
+.header-right button {
+    background-color: #1c7bff;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/*это когда наводишь на кнопку и она выделяется красным*/
+.header-right button:hover {
+    background-color: red;
+}
+
+
+footer {
+    background-color: #1c7bff;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    margin-top: auto; /* ✅ только для footer */
+}
+
+li {
+    margin: 8px 0;
+    padding: 10px;
+    background-color: white;
+    border-left: 4px solid #007bff;
+    border-radius: 4px;
+}
+

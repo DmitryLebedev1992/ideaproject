@@ -1,0 +1,14 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: aggregator
+
+services:
+  ticket-webapp:
+    url: http://ticket-webapp:8080/api/flights
+  task7-solution:
+    url: http://task7-solution:8080/api/employees
+  weather:
+    url: http://weather:8083/api/weather/cities

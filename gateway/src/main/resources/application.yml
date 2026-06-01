@@ -1,0 +1,30 @@
+server:
+  port: 8080  # ← Единый порт для всех запросов!
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        # === Маршрут на aggregator (ваша таблица) ===
+        - id: aggregator
+          uri: http://aggregator:8084
+          predicates:
+            - Path=/commontable/**
+
+        # === Маршрут на tickets-service ===
+        - id: tickets-service
+          uri: http://ticket-webapp:8080
+          predicates:
+            - Path=/api/flights/**
+
+        # === Маршрут на employees-service ===
+        - id: employees-service
+          uri: http://task7-solution:8080
+          predicates:
+            - Path=/api/employees/**
+
+        # === Маршрут на weather-service ===
+        - id: weather-service
+          uri: http://weather:8083
+          predicates:
+            - Path=/api/weather/**

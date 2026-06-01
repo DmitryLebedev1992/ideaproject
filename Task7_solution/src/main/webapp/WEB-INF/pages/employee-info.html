@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Info</title>
+</head>
+<body>
+
+<h2>Employee Info</h2>
+<br>
+
+<!-- Заменяем form:form на обычную форму с th:object -->
+<form th:action="@{/saveEmployee}" th:object="${employee}" method="post">
+
+    <!-- Скрытое поле для ID -->
+    <input type="hidden" th:field="*{id}"/>
+
+    Name: <input type="text" th:field="*{name}"/>
+    <br><br>
+
+    Surname: <input type="text" th:field="*{surname}"/>
+    <br><br>
+
+    Department: <input type="text" th:field="*{department}"/>
+    <br><br>
+
+    Salary: <input type="text" th:field="*{salary}"/>
+    <br><br>
+
+    <input type="submit" value="OK"/>
+</form>
+
+</body>
+</html>

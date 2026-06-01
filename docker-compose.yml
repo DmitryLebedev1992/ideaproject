@@ -1,0 +1,123 @@
+
+
+services:
+  # 🗄️ PostgreSQL для tickets-service
+  tickets-db:
+    image: postgres:15-alpine
+    container_name: tickets-db
+    environment:
+      POSTGRES_DB: flight_repository
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - tickets-db-data:/var/lib/postgresql/data
+      - ./init-scripts/tickets.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+
+  # 🗄️ MySQL для employees-service
+  employees-db:
+    image: mysql:8.0
+    container_name: employees-db
+    environment:
+      MYSQL_DATABASE: my_db
+      MYSQL_USER: bestuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    ports:
+      - "3307:3306"                    # ✅ MySQL порт
+    volumes:
+      - employees-db-data:/var/lib/mysql
+      - ./init-scripts/employees.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+
+
+  # 🚪 Gateway
+  gateway:
+    build: ./gateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - aggregator
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - app-network
+
+  # 📊 Aggregator
+  aggregator:
+    build: ./aggregator
+    container_name: aggregator
+    ports:
+      - "8084:8084"
+    depends_on:
+      - ticket-webapp
+      - task7-solution
+      - weather
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SERVICES_TICKETS_URL=http://ticket-webapp:8080/api/flights
+      - SERVICES_EMPLOYEES_URL=http://task7-solution:8080/api/employees
+      - SERVICES_WEATHER_URL=http://weather:8083/api/weather/cities
+    networks:
+      - app-network
+
+  # 🎫 Tickets Service
+  ticket-webapp:
+    build: ./ticket-webapp/ticket-website
+    container_name: ticket-webapp
+    ports:
+      - "8081:8080"
+    depends_on:
+      - tickets-db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://tickets-db:5432/flight_repository
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=Hecccrbq13
+    networks:
+      - app-network
+
+  # 👥 Employees Service
+  task7-solution:
+    build: ./Task7_solution
+    container_name: task7-solution
+    ports:
+      - "8082:8080"
+    depends_on:
+      - employees-db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://employees-db:3306/my_db
+      - SPRING_DATASOURCE_USERNAME=bestuser
+      - SPRING_DATASOURCE_PASSWORD=bestuser
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MySQL8Dialect
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - app-network
+
+  # 🌤️ Weather Service (берёт данные с внешнего API)
+  weather:
+    build: ./weather
+    container_name: weather
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - WEATHER_API_URL=https://api.api-ninjas.com/v1/weather
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  tickets-db-data:
+  employees-db-data:
+
+
